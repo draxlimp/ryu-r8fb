@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="RYU TOOLS — clonagem, !cl, limpeza seletiva, painel animado e status da API." />
+  <title>RYU TOOLS</title>
+  <link rel="stylesheet" href="/style.css?v=9" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="top-controls">
+    <div class="latency-pill hidden" id="latencyPill" title="Latência com a API do Discord"><span class="latency-dot"></span><strong id="apiLatency">--</strong><small>ms</small></div>
+    <button class="theme-button" aria-label="Alternar tema" title="Alternar tema">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+    <button class="logout-door hidden" id="logoutBtn" aria-label="Sair" title="Encerrar sessão">
+      <svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 00-2 2v12a2 2 0 002 2h5"/><path d="M14 8l4 4-4 4M18 12H8"/></svg>
+    </button>
+  </div>
+
+  <main>
+    <section class="hero landing-only" id="inicio">
+      <div class="shell hero-inner reveal visible">
+        <div class="eyebrow">DISCORD UTILITY SUITE</div>
+        <h1>RYU TOOLS</h1>
+        <p class="hero-copy">Clonagem de servidores e ferramentas de gerenciamento em uma interface web rápida, limpa e organizada.</p>
+        <button class="primary" data-start>Começar Agora <span>→</span></button>
+
+        <div class="stats hero-stats">
+          <div class="stat reveal">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <strong>100%</strong><span>Interface Web</span>
+          </div>
+          <div class="stat reveal delay-1">
+            <div class="stat-icon orange">
+              <svg viewBox="0 0 24 24"><path d="M6 8l-2 4 2 4M18 8l2 4-2 4M9 18l6-12"/></svg>
+            </div>
+            <strong>Rápido</strong><span>Fluxo simplificado</span>
+          </div>
+          <div class="stat reveal delay-2">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <strong>Sessão</strong><span>Não salva token no navegador</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt landing-only" id="recursos">
+      <div class="shell narrow">
+        <h2 class="reveal">Funcionalidades Poderosas</h2>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></svg>
+            </div>
+            <h3>Server Cloner</h3><p>Escolha origem, destino e os itens que deseja copiar para o novo servidor.</p>
+          </article>
+          <article class="feature reveal delay-1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M5 5h14v10H8l-3 3z"/><path d="M9 9h6M9 12h4"/></svg>
+            </div>
+            <h3>Comando !cl</h3><p>Ative o monitor em uma aba própria para limpar suas mensagens no chat onde o comando for enviado.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 10v9h10v-9M10 12v4M14 12v4"/></svg>
+            </div>
+            <h3>Limpeza</h3><p>Gerencie a exclusão das suas próprias mensagens em servidores, DMs e grupos.</p>
+          </article>
+          <article class="feature reveal delay-1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            </div>
+            <h3>Limpeza de Amizades</h3><p>Remova suas amizades diretamente pelo painel, com confirmação antes da execução.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-story landing-only" id="como-funciona">
+      <div class="story-sticky">
+        <div class="shell story-layout">
+          <div class="story-copy-wrap">
+            <div class="story-step active" data-story-step="0">
+              <span class="story-kicker">Conecte</span>
+              <h2>Entre no painel.</h2>
+              <p>Clique em começar e abra a autenticação em uma tela própria, sem sair da experiência.</p>
+            </div>
+            <div class="story-step" data-story-step="1">
+              <span class="story-kicker">Configure</span>
+              <h2>Escolha a ferramenta.</h2>
+              <p>Clonador, <code>!cl</code>, limpeza seletiva e logs ficam organizados em abas independentes.</p>
+            </div>
+            <div class="story-step" data-story-step="2">
+              <span class="story-kicker">Execute</span>
+              <h2>Acompanhe tudo ao vivo.</h2>
+              <p>Veja contadores, progresso e status enquanto os elementos se organizam no painel.</p>
+            </div>
+            <div class="story-progress" aria-hidden="true"><span class="story-progress-fill" id="storyProgressFill"></span></div>
+          </div>
+          <div class="story-visual" aria-hidden="true">
+            <div class="discord-3d-card card-a">
+              <div class="discord-cube">
+                <div class="cube-face cube-front"><img src="/discord-mark.png" alt=""></div>
+                <div class="cube-face cube-back"></div>
+                <div class="cube-face cube-left"></div>
+                <div class="cube-face cube-right"></div>
+                <div class="cube-face cube-top"></div>
+                <div class="cube-face cube-bottom"></div>
+              </div>
+            </div>
+            <div class="discord-3d-card card-b">
+              <div class="discord-cube">
+                <div class="cube-face cube-front"><img src="/discord-mark.png" alt=""></div>
+                <div class="cube-face cube-back"></div>
+                <div class="cube-face cube-left"></div>
+                <div class="cube-face cube-right"></div>
+                <div class="cube-face cube-top"></div>
+                <div class="cube-face cube-bottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section landing-only credits-home" id="creditos">
+      <div class="shell narrow">
+        <div class="credits-home-head reveal">
+          <div><span class="mini">CRÉDITOS</span><h2>Feito por ryu</h2></div>
+          <span class="credit-pill">RYU TOOLS</span>
+        </div>
+        <a class="discord-profile landing-profile reveal" href="https://discord.com/users/1457931690172481536" target="_blank" rel="noopener noreferrer" title="Abrir perfil no Discord">
+          <div class="discord-banner"><img src="https://i.pinimg.com/736x/99/1c/b1/991cb11f08579eb878e62deb0e5cd9c9.jpg" alt="Banner do perfil de ryu" referrerpolicy="no-referrer"></div>
+          <div class="discord-profile-body">
+            <div class="discord-avatar-wrap"><img class="discord-avatar" src="https://i.pinimg.com/originals/e7/5d/27/e75d27814c8451ca79c7d497c137ba32.gif" alt="Avatar de ryu" referrerpolicy="no-referrer"><span class="online-dot"></span></div>
+            <div class="discord-actions"><span>Abrir perfil</span><b>↗</b></div>
+            <div class="discord-name">ryu</div><div class="discord-id">1457931690172481536</div>
+            <div class="discord-divider"></div><div class="discord-about"><strong>SOBRE MIM</strong><p>Criador do RYU TOOLS.</p></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section-alt cta landing-only">
+      <h2 class="reveal">Pronto para começar?</h2>
+      <p class="reveal">Abra o painel e conecte sua sessão para carregar as ferramentas.</p>
+      <button class="primary reveal" data-start>Acessar Agora <span>→</span></button>
+    </section>
+
+    <section class="app-section hidden" id="painel">
+      <div class="shell app-shell">
+        <div class="app-head reveal">
+          <div><span class="mini">PAINEL</span><h2>RYU TOOLS</h2><p>Clonagem, !cl, limpeza e logs em uma única interface.</p></div>
+          <div class="connection-pill connected" id="connectionPill"><i></i><span>Conectado</span></div>
+        </div>
+
+        <div id="dashboardView" class="dashboard-root">
+          <section class="stats-panel panel reveal">
+            <div class="panel-title simple-title"><div><span class="mini">ESTATÍSTICAS GLOBAIS</span><h3>Visão da conta</h3></div><button class="ghost small" id="refreshStats">Atualizar</button></div>
+            <div class="global-stats">
+              <div class="global-stat">
+                <span class="stat-svg stat-server"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></svg></span>
+                <div><strong id="statGuilds">0</strong><small>Servidores</small></div>
+              </div>
+              <div class="global-stat">
+                <span class="stat-svg stat-friends"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
+                <div><strong id="statFriends">0</strong><small>Amizades</small></div>
+              </div>
+              <div class="global-stat">
+                <span class="stat-svg stat-dms"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+                <div><strong id="statDms">0</strong><small>DMs abertas</small></div>
+              </div>
+              <div class="global-stat">
+                <span class="stat-svg stat-roles"><svg viewBox="0 0 24 24"><path d="M12 3l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.8z"/></svg></span>
+                <div><strong id="statRoles">0</strong><small>Cargos</small></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="account-bar panel reveal">
+            <div class="user-info"><div class="avatar" id="userAvatar">R</div><div><strong id="userName">Conta</strong><span id="userMeta">Carregando...</span></div></div>
+            <div class="session-badge"><i></i>Sessão ativa</div>
+          </section>
+
+          <div class="tool-tabs reveal" role="tablist" aria-label="Ferramentas">
+            <button class="tool-tab active" data-tool="cloner"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span>Clonador</span></button>
+            <button class="tool-tab" data-tool="command"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H8l-3 3z"/><path d="M9 10h6"/></svg><span>!cl</span></button>
+            <button class="tool-tab" data-tool="cleaner"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 10v9h10v-9"/></svg><span>Limpeza</span></button>
+            <button class="tool-tab" data-tool="logs"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9l2 2-2 2M12 13h4"/></svg><span>Logs</span></button>
+          </div>
+
+          <div id="clonerTool" class="tool-view">
+            <div class="dashboard-grid">
+              <section class="panel clone-panel reveal">
+                <div class="panel-title"><div><span class="mini">CONFIGURAÇÃO</span><h3>Nova clonagem</h3></div><button class="ghost small" id="refreshGuilds">Atualizar</button></div>
+                <div class="dual-selects">
+                  <label>Servidor de origem<select id="sourceSelect"><option>Carregando...</option></select></label>
+                  <label>Servidor de destino<select id="destinationSelect"><option>Carregando...</option></select></label>
+                </div>
+                <div class="destination-create"><button class="text-toggle" id="toggleNewServer">+ Criar um novo servidor de destino</button><div id="newDestination" class="hidden"><input id="newServerName" placeholder="Nome do novo servidor" /></div></div>
+                <div class="options-title"><strong>Opções de Clonagem</strong><small>Escolha o que copiar</small></div>
+                <div class="option-grid">
+                  <label class="switch-card"><span><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M9 3L7 21M17 3l-2 18"/></svg><i>Canais</i></span><input type="checkbox" id="optChannels" checked><u></u></label>
+                  <label class="switch-card"><span><svg viewBox="0 0 24 24"><path d="M12 3l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.8z"/></svg><i>Cargos</i></span><input type="checkbox" id="optRoles" checked><u></u></label>
+                  <label class="switch-card"><span><svg viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><i>Categorias</i></span><input type="checkbox" id="optCategories" checked><u></u></label>
+                  <label class="switch-card"><span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6z"/></svg><i>Permissões</i></span><input type="checkbox" id="optPermissions" checked><u></u></label>
+                  <label class="switch-card"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15c1.2 1.1 2.5 1.6 4 1.6s2.8-.5 4-1.6"/></svg><i>Emojis</i></span><input type="checkbox" id="optEmojis" checked><u></u></label>
+                </div>
+                <div class="warning"><span>!</span><p>O servidor de destino será preparado antes de receber os itens selecionados.</p></div>
+                <button class="primary full" id="cloneBtn">Iniciar Clonagem <span>→</span></button><div class="form-message" id="cloneMessage"></div>
+              </section>
+
+              <section class="panel progress-panel reveal delay-1">
+                <div class="panel-title"><div><span class="mini">STATUS</span><h3>Progresso</h3></div><div class="percent" id="percent">0%</div></div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-meta"><strong id="progressStage">Aguardando</strong><span id="progressStatus">Pronto para iniciar.</span></div>
+                <div class="recent" id="recentList"><div class="empty">Nenhuma tarefa em andamento.</div></div>
+                <div class="result hidden" id="resultBox"></div>
+              </section>
+            </div>
+          </div>
+
+          <div id="commandTool" class="tool-view hidden">
+            <div class="single-tool-layout">
+              <section class="panel command-card reveal">
+                <div class="command-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H8l-3 3z"/><path d="M9 10h6"/></svg></div>
+                <div class="command-copy"><span class="mini">COMANDO RÁPIDO</span><h3>Monitor !cl</h3><p>Ative o monitor. Depois, ao enviar <code>!cl</code> em um chat, o sistema detecta o comando e inicia a limpeza das suas mensagens naquele chat.</p></div>
+                <label class="big-switch"><input id="cleanMonitor" type="checkbox"><span></span></label>
+              </section>
+              <section class="panel command-status reveal delay-1">
+                <div><span class="status-dot" id="commandStatusDot"></span><strong id="commandStatusTitle">Monitor desativado</strong></div>
+                <p id="commandStatusCopy">Ative a opção acima para começar a monitorar o comando.</p>
+              </section>
+            </div>
+          </div>
+
+          <div id="cleanerTool" class="tool-view hidden">
+            <div class="cleaner-layout">
+              <section class="panel cleaner-main reveal">
+                <div class="panel-title"><div><span class="mini">LIMPEZA</span><h3>Central de Limpeza</h3></div><span class="tool-status" id="cleanerState"><i></i> PRONTO</span></div>
+                <p class="tool-description">Escolha a categoria, selecione os itens e confirme tudo dentro do próprio painel.</p>
+                <div class="clean-actions">
+                  <button class="clean-action" data-clean="servers"><span class="clean-action-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span><div><strong>Mensagens de Servidores</strong><small>Escolha em quais servidores limpar suas mensagens</small></div><b>→</b></button>
+                  <button class="clean-action" data-clean="dms"><span class="clean-action-icon"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg></span><div><strong>DMs / Grupos</strong><small>Escolha quais conversas privadas limpar</small></div><b>→</b></button>
+                  <button class="clean-action" data-clean="friends"><span class="clean-action-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M18 8l4 4M22 8l-4 4"/></svg></span><div><strong>Limpar Amizades</strong><small>Escolha exatamente quais amizades remover</small></div><b>→</b></button>
+                  <button class="clean-action danger-action" data-clean="leave"><span class="clean-action-icon"><svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 00-2 2v12a2 2 0 002 2h5"/><path d="M14 8l4 4-4 4M18 12H8"/></svg></span><div><strong>Sair de Servidores</strong><small>Escolha quais servidores deseja deixar</small></div><b>→</b></button>
+                </div>
+              </section>
+              <section class="panel cleaner-progress reveal delay-1">
+                <div class="panel-title"><div><span class="mini">EXECUÇÃO</span><h3>Progresso</h3></div><div class="percent small-percent" id="cleanPercent">0%</div></div>
+                <div class="progress-track"><div class="progress-fill" id="cleanProgressFill"></div></div>
+                <div class="clean-metrics">
+                  <div><strong id="cleanScanned">0</strong><span id="cleanFoundLabel">Encontradas</span></div>
+                  <div><strong id="cleanDeleted">0</strong><span id="cleanDoneLabel">Apagadas</span></div>
+                  <div><strong id="cleanErrors">0</strong><span>Erros</span></div>
+                </div>
+                <div class="clean-status-copy" id="cleanStatusCopy">Aguardando uma ação.</div>
+              </section>
+            </div>
+          </div>
+
+          <div id="logsTool" class="tool-view hidden">
+            <section class="panel logs-panel reveal">
+              <div class="panel-title"><div><span class="mini">EVENTOS</span><h3>Logs de Execução</h3></div><button class="ghost small" id="clearLogs">Limpar visual</button></div>
+              <div class="terminal" id="terminalLogs"><div class="terminal-empty">Aguardando eventos...</div></div>
+            </section>
+          </div>
+
+
+          <section class="panel quick-logs reveal">
+            <div class="quick-logs-head"><strong>Atividade recente</strong><button class="text-toggle" data-open-logs>Ver todos →</button></div>
+            <div class="quick-log-list" id="quickLogList"><span>Nenhuma atividade ainda.</span></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-only"><div class="shell footer-inner"><strong>RYU TOOLS</strong><span>Interface web • 2026</span></div></footer>
+
+  <div class="auth-modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-backdrop" id="authBackdrop" aria-label="Fechar"></button>
+    <section class="auth-box">
+      <button class="modal-close" id="closeAuth" aria-label="Fechar">×</button>
+      <div class="auth-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+      <span class="mini">AUTENTICAÇÃO</span>
+      <h2 id="authTitle">Conectar ao RYU TOOLS</h2>
+      <p>Insira o token somente para iniciar esta sessão. O painel não salva o token no navegador.</p>
+      <form id="loginForm">
+        <label for="tokenInput">Token da conta</label>
+        <div class="token-input-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 2l-2 2M7.5 15.5L3 20v1h4l4.5-4.5M15 9a4 4 0 10-5.7-5.6A4 4 0 0015 9z"/></svg>
+          <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Cole o token da sessão" />
+          <button type="button" class="show-token" id="showToken" aria-label="Mostrar ou ocultar token"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <button class="primary full auth-submit" type="submit">Conectar <span>→</span></button>
+        <div class="form-message auth-message" id="loginMessage"></div>
+      </form>
+      <div class="recent-account hidden" id="recentAccount"></div>
+    </section>
+  </div>
+
+
+  <div class="site-dialog hidden" id="siteDialog" role="dialog" aria-modal="true" aria-labelledby="siteDialogTitle">
+    <button class="site-dialog-backdrop" id="siteDialogBackdrop" aria-label="Fechar"></button>
+    <section class="site-dialog-box">
+      <div class="site-dialog-icon" id="siteDialogIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.3L2.7 17.5A2 2 0 004.4 20h15.2a2 2 0 001.7-2.5L13.7 4.3a2 2 0 00-3.4 0z"/></svg>
+      </div>
+      <span class="mini" id="siteDialogMini">CONFIRMAÇÃO</span>
+      <h2 id="siteDialogTitle">Confirmar ação</h2>
+      <p id="siteDialogText">Deseja continuar?</p>
+      <div class="site-dialog-actions">
+        <button class="ghost" id="siteDialogCancel" type="button">Cancelar</button>
+        <button class="primary" id="siteDialogConfirm" type="button">Continuar</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="picker-modal hidden" id="cleanPickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <button class="picker-backdrop" id="pickerBackdrop" aria-label="Fechar"></button>
+    <section class="picker-box">
+      <button class="modal-close" id="closePicker" aria-label="Fechar">×</button>
+      <div class="picker-head">
+        <span class="mini" id="pickerMini">SELEÇÃO</span>
+        <h2 id="pickerTitle">Escolha os itens</h2>
+        <p id="pickerSubtitle">Carregando...</p>
+      </div>
+      <div class="picker-counter-wrap">
+        <div class="picker-ring"><strong id="pickerCount">0</strong><span id="pickerCountLabel">itens</span></div>
+      </div>
+      <div class="picker-ready hidden" id="pickerReady">
+        <div class="picker-toolbar"><button class="picker-link" id="selectAllPicker">Selecionar todos</button><span id="pickerSelected">0 selecionados</span></div>
+        <div class="picker-list" id="pickerList"></div>
+        <div class="picker-warning" id="pickerWarning"><span>!</span><p>Selecione apenas os itens que deseja alterar.</p></div>
+        <button class="primary full picker-confirm" id="pickerConfirm" disabled>Continuar</button>
+      </div>
+      <div class="picker-running hidden" id="pickerRunning">
+        <div class="progress-track"><div class="progress-fill" id="pickerProgressFill"></div></div>
+        <strong id="pickerRunningTitle">Executando...</strong>
+        <p id="pickerRunningStatus">Aguarde enquanto a operação é processada.</p>
+        <button class="ghost full hidden" id="pickerDoneBtn">Fechar</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js?v=9"></script>
+</body>
+</html>
